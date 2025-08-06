@@ -4,6 +4,7 @@ import EcoSwiper from "@/components/ecosystem";
 import NewsSlider from "@/components/news";
 import CoreValues from "@/components/coreValues";
 import Community from "@/components/community";
+import WhereToBuy from "@/components/whereToBuy";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <NewsSlider />
       <CoreValues />
       <Community />
+      <WhereToBuy />
     </div>
   );
 }
