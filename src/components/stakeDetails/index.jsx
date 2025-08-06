@@ -39,7 +39,7 @@ const poolAddress90Day = 90;
 
 const StakingDetails = () => {
     const [walletConnected, setWalletConnected] = useState(true);
-    const [mode, setMode] = useState<"Commit" | "Withdraw">("Withdraw");
+    const [mode, setMode] = useState("Withdraw");
     const [autoCompounding, setAutoCompounding] = useState(true);
     const [selectedPeriod, setSelectedPeriod] = useState(
         "30 DAYS SINGLE STAKING"
@@ -54,7 +54,7 @@ const StakingDetails = () => {
     const [mblkTokenApproved, setmblkTokenApproved] = useState(false);
     const [stakedMblkTokenApproved, setstakedMblkTokenApproved] = useState(false);
 
-    const [isStakingReady, setIsStakingReady] = useState<Boolean>(false);
+    const [isStakingReady, setIsStakingReady] = useState(false);
 
     const [arp, setArp] = useState(0);
 

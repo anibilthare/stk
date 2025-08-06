@@ -21,7 +21,7 @@ const faqData = [
 ];
 
 const FAQSection = () => {
-    const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+    const [expandedIndex, setExpandedIndex] = useState(null);
 
     const handleToggle = (index) => {
         setExpandedIndex(index === expandedIndex ? null : index);
