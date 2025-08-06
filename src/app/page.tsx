@@ -6,6 +6,7 @@ import CoreValues from "@/components/coreValues";
 import Community from "@/components/community";
 import WhereToBuy from "@/components/whereToBuy";
 import StakeEarn from "@/components/stakeEarn";
+import Tokenomics from "@/components/tokenomics";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Community />
       <WhereToBuy />
       <StakeEarn />
+      <Tokenomics />
     </div>
   );
 }
