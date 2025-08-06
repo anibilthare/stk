@@ -23,7 +23,7 @@ const UtilitySwiper = () => {
     const [swiperRef, setSwiperRef] = useState<any>(null);
     const [renderKey, setRenderKey] = useState(0); // Key to force re-render
 
-    const handleSlideChange = (swiper: any) => {
+    const handleSlideChange = (swiper) => {
         setActiveIndex(swiper.realIndex % slidesData.length); // Keep activeIndex within the original slide range
     };
 

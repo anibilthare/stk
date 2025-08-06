@@ -1,12 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 
-interface AccordionProps {
-  title: string;
-  children: React.ReactNode;
-}
-
-const Accordion: React.FC<AccordionProps> = ({ title, children }) => {
+const Accordion = ({ title, children }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const toggleAccordion = () => {

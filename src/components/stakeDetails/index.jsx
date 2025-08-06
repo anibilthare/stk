@@ -34,8 +34,6 @@ const cards = [
     },
 ];
 
-type WalletAddress = `0x${string}`;
-
 const poolAddress30Day = 30;
 const poolAddress90Day = 90;
 
@@ -49,8 +47,8 @@ const StakingDetails = () => {
     const [showWalletModal, setShowWalletModal] = useState(false);
     const [showStakingModal, setShowStakingModal] = useState(false);
     const [inputValue, setInputValue] = useState("");
-    const [startTimeDate, setStartTimeDate] = useState<Number>();
-    const [endTimeDate, setEndTimeDate] = useState<Number>();
+    const [startTimeDate, setStartTimeDate] = useState();
+    const [endTimeDate, setEndTimeDate] = useState();
     const [shouldClaim, setShouldClaim] = useState(false);
     const [stakedMblk, setStakedMblk] = useState(0);
     const [mblkTokenApproved, setmblkTokenApproved] = useState(false);
@@ -90,13 +88,13 @@ const StakingDetails = () => {
         userFees: "0",
         userTotalClaimedRewards: "0",
     });
-    const [walletAddress, setWalletAddress] = useState<String>();
-    const [userMblkBalance, setUserMblkBalance] = useState<String>();
+    const [walletAddress, setWalletAddress] = useState();
+    const [userMblkBalance, setUserMblkBalance] = useState();
 
     const calcMblkArp = (
-        totalRewards: number,
-        TotalStakedAmount: number,
-        StakingDurationInDays: number
+        totalRewards,
+        TotalStakedAmount,
+        StakingDurationInDays
     ) => {
         if (Number(TotalStakedAmount) === 0) return 0;
 
@@ -121,15 +119,15 @@ const StakingDetails = () => {
         );
     };
 
-    const changeMode = (newMode: "Commit" | "Withdraw") => {
+    const changeMode = (newMode) => {
         setMode(newMode);
     };
 
-    const handleSwitchChange = (checked: boolean) => {
+    const handleSwitchChange = (checked) => {
         setAutoCompounding(checked);
     };
 
-    const handlePeriodChange = (period: string) => {
+    const handlePeriodChange = (period) => {
         setSelectedPeriod(period);
     };
 
@@ -145,7 +143,7 @@ const StakingDetails = () => {
         setShowStakingModal(false);
     };
 
-    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleInputChange = (event) => {
         setInputValue(event.target.value);
     };
 
