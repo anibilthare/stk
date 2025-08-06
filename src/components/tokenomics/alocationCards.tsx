@@ -1,6 +1,9 @@
 import React from 'react'
-
-const AlocationCards = ({ title, percent }) => {
+interface IAlocationCards {
+    title: string,
+    percent: number
+}
+const AlocationCards: React.FC<IAlocationCards> = ({ title, percent }) => {
     return (
         <div className="p-6 rounded-[32px] shadow-md text-center" style={{background: "#00000080"}}>
             <h2 className="text-white font-bold text-[48px] leading-[60px] font-bold">{percent}%</h2>

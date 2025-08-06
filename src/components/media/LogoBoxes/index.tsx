@@ -1,7 +1,7 @@
 import React from 'react';
 import './index.css';
 
-const LogoBoxes = ({ name, link }) => {
+const LogoBoxes = ({ name, link }:{name:string , link:string}) => {
   return (
     <a href={link} target="_blank" rel="noopener noreferrer" className="logo-box">
       <div className="logo-inner">
