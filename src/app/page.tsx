@@ -5,6 +5,7 @@ import NewsSlider from "@/components/news";
 import CoreValues from "@/components/coreValues";
 import Community from "@/components/community";
 import WhereToBuy from "@/components/whereToBuy";
+import StakeEarn from "@/components/stakeEarn";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <CoreValues />
       <Community />
       <WhereToBuy />
+      <StakeEarn />
     </div>
   );
 }
