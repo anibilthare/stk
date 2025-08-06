@@ -1,8 +1,8 @@
 export function checkDateAndAddDays(
-    date: Date,
-    daysToAdd: number,
-    minDays: number,
-    maxDays: number
+    date,
+    daysToAdd,
+    minDays,
+    maxDays
   ) {
     const currentDate = new Date();
     const targetDate = new Date(date);

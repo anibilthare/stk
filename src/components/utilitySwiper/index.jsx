@@ -20,7 +20,7 @@ const duplicatedSlidesData = [...slidesData, ...slidesData];
 
 const UtilitySwiper = () => {
     const [activeIndex, setActiveIndex] = useState(2); // Start with the third slide as active
-    const [swiperRef, setSwiperRef] = useState<any>(null);
+    const [swiperRef, setSwiperRef] = useState(null);
     const [renderKey, setRenderKey] = useState(0); // Key to force re-render
 
     const handleSlideChange = (swiper) => {
