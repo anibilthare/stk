@@ -15,7 +15,6 @@ const Footer = () => {
             <p className="text-center text-white text-[12px] md:text-[16px] leading-[16px] md:leading-[24px] ">Disclaimer: Digital currencies may be unregulated in your jurisdiction.</p>
             <p className="text-center text-white text-[12px] md:text-[16px] leading-[16px] md:leading-[24px] "> The value of digital currencies may go down as well as up.</p>
             <p className="text-center text-white text-[12px] md:text-[16px] leading-[16px] md:leading-[24px] " >Smart Contract address : 0xF47245e9A3Ba3dCa8B004E34afc1290B1d435a52</p>
-            <p className="text-center text-white text-[12px] md:text-[16px] leading-[16px] md:leading-[24px] " >hello@bezoge.com</p>
             <div className="flex flex-wrap gap-3 md:gap-6 mt-3">
               <ScrollLink to="utility" smooth={true} duration={500} className="text-[12px] md:text-[18px]  cursor-pointer text-[#F8672C] ">Utility</ScrollLink>
               <ScrollLink to="ecosystem" smooth={true} duration={500} className="text-[12px] md:text-[18px]  cursor-pointer text-[#F8672C] ">Ecosystem</ScrollLink>
