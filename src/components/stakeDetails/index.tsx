@@ -39,7 +39,7 @@ const poolAddress90Day = 90;
 
 const StakingDetails = () => {
     const [walletConnected, setWalletConnected] = useState(true);
-    const [mode, setMode] = useState("Withdraw");
+    const [mode, setMode] = useState<"Commit" | "Withdraw">("Withdraw");
     const [autoCompounding, setAutoCompounding] = useState(true);
     const [selectedPeriod, setSelectedPeriod] = useState(
         "30 DAYS SINGLE STAKING"
@@ -47,14 +47,14 @@ const StakingDetails = () => {
     const [showWalletModal, setShowWalletModal] = useState(false);
     const [showStakingModal, setShowStakingModal] = useState(false);
     const [inputValue, setInputValue] = useState("");
-    const [startTimeDate, setStartTimeDate] = useState();
-    const [endTimeDate, setEndTimeDate] = useState();
+    const [startTimeDate, setStartTimeDate] = useState<Number>();
+    const [endTimeDate, setEndTimeDate] = useState<Number>();
     const [shouldClaim, setShouldClaim] = useState(false);
     const [stakedMblk, setStakedMblk] = useState(0);
     const [mblkTokenApproved, setmblkTokenApproved] = useState(false);
     const [stakedMblkTokenApproved, setstakedMblkTokenApproved] = useState(false);
 
-    const [isStakingReady, setIsStakingReady] = useState(false);
+    const [isStakingReady, setIsStakingReady] = useState<Boolean>(false);
 
     const [arp, setArp] = useState(0);
 
@@ -88,13 +88,13 @@ const StakingDetails = () => {
         userFees: "0",
         userTotalClaimedRewards: "0",
     });
-    const [walletAddress, setWalletAddress] = useState();
-    const [userMblkBalance, setUserMblkBalance] = useState();
+    const [walletAddress, setWalletAddress] = useState<any>();
+    const [userMblkBalance, setUserMblkBalance] = useState<String>();
 
     const calcMblkArp = (
-        totalRewards,
-        TotalStakedAmount,
-        StakingDurationInDays
+        totalRewards: number,
+        TotalStakedAmount: number,
+        StakingDurationInDays: number
     ) => {
         if (Number(TotalStakedAmount) === 0) return 0;
 
@@ -119,15 +119,15 @@ const StakingDetails = () => {
         );
     };
 
-    const changeMode = (newMode) => {
+    const changeMode = (newMode: "Commit" | "Withdraw") => {
         setMode(newMode);
     };
 
-    const handleSwitchChange = (checked) => {
+    const handleSwitchChange = (checked: boolean) => {
         setAutoCompounding(checked);
     };
 
-    const handlePeriodChange = (period) => {
+    const handlePeriodChange = (period: string) => {
         setSelectedPeriod(period);
     };
 
@@ -143,7 +143,7 @@ const StakingDetails = () => {
         setShowStakingModal(false);
     };
 
-    const handleInputChange = (event) => {
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setInputValue(event.target.value);
     };
 

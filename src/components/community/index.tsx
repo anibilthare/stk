@@ -2,7 +2,7 @@
 import React from 'react';
 import './index.css';
 
-const Community = () => {
+const Community: React.FC = () => {
   return (
     <div className="relative flex items-center justify-center h-screen overflow-hidden py-4 mt-[50px]" style={{
         background: 'radial-gradient(50% 50% at 50% 50%, #382B3E 0%, #131212 100%)'

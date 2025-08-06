@@ -1,4 +1,5 @@
 import "./globals.css";
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import Navbar from "@/components/navbar";
@@ -6,7 +7,7 @@ import Footer from "@/components/footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "MBLK",
   description:
     "Magical Blocks ($MBLK) is the ERC20 utility token for Legends of Bezogia, offering players and investors a unique opportunity to be a part of the future of gaming and blockchain technology.",
@@ -14,7 +15,9 @@ export const metadata = {
 
 export default function RootLayout({
   children,
-}) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
       <head>

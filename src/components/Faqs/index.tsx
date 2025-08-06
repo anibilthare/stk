@@ -1,7 +1,12 @@
 'use client'
 import React, { useState } from 'react';
 
-const faqData = [
+interface FAQItem {
+    question: string;
+    answer: string;
+}
+
+const faqData: FAQItem[] = [
     {
         question: 'What is staking?',
         answer: 'Staking involves locking up your cryptocurrency to earn rewards. It\'s a way to put your assets to work and generate passive income.',
@@ -21,9 +26,9 @@ const faqData = [
 ];
 
 const FAQSection = () => {
-    const [expandedIndex, setExpandedIndex] = useState(null);
+    const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
-    const handleToggle = (index) => {
+    const handleToggle = (index: number) => {
         setExpandedIndex(index === expandedIndex ? null : index);
     };
 
