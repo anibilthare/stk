@@ -2,6 +2,7 @@ import HeroSection from "@/components/hero";
 import UtilitySwiper from "@/components/utilitySwiper";
 import EcoSwiper from "@/components/ecosystem";
 import NewsSlider from "@/components/news";
+import CoreValues from "@/components/coreValues";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <UtilitySwiper />
       <EcoSwiper />
       <NewsSlider />
+      <CoreValues />
     </div>
   );
 }
