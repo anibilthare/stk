@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import Providers from "./providers";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,13 +28,13 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/images/favicon.ico" sizes="any" />
       </head>
       <body className={inter.className}>
-        <>
+        <Providers>
           <div className="relative container mx-auto">
             <Navbar />
           </div>
           <div className="mt-5">{children}</div>
           <Footer />
-        </>
+        </Providers>
       </body>
     </html>
   );
