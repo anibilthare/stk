@@ -10,7 +10,7 @@ const metadata = {
     name: "MBLK",
     url: "https://mblk.bezogia.com/",
     description: "MBLK",
-    icons: ["https://image.url"],
+    icons: ["https://avatars.githubusercontent.com/u/37784886"],
 };
 
 export const config = createConfig({
