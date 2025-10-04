@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Link as ScrollLink } from "react-scroll";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import ConnectWallet from "@/components/ConnectWallet";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -85,6 +86,7 @@ const Navbar = () => {
                             BUY MBLK
                         </ScrollLink>
                     </button>
+                    {!isStakeRoute && <ConnectWallet />}
                 </div>
             </div>
             <div className="lg:hidden flex items-center">
@@ -152,6 +154,7 @@ const Navbar = () => {
                     <button className="hover:scale-105 duration-300 ease-in-out w-[164px] h-[60px] bg-gradient-purple rounded-[40px] text-white font-bold text-[18px]">
                         BUY MBLK
                     </button>
+                    {!isStakeRoute && <ConnectWallet />}
                 </div>
             )}
         </nav>

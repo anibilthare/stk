@@ -9,6 +9,8 @@ import money from "../../../public/images/stake/money.svg";
 import ethIcon from "../../../public/images/ETH.png";
 import { checkDateAndAddDays, getCurrentTimestamp } from "@/utils";
 import toast, { Toaster } from "react-hot-toast";
+import { useAccount } from "wagmi";
+import ConnectWallet from "@/components/ConnectWallet";
 
 const cards = [
     {
@@ -38,7 +40,7 @@ const poolAddress30Day = 30;
 const poolAddress90Day = 90;
 
 const StakingDetails = () => {
-    const [walletConnected, setWalletConnected] = useState(true);
+    const { address, isConnected, chain } = useAccount();
     const [mode, setMode] = useState<"Commit" | "Withdraw">("Withdraw");
     const [autoCompounding, setAutoCompounding] = useState(true);
     const [selectedPeriod, setSelectedPeriod] = useState(
@@ -150,30 +152,50 @@ const StakingDetails = () => {
     return (
         <div className="pt-[100px] container mx-auto">
             <div className="relative w-full min-h-[330px] p-4 bg-gradient rounded-[40px] box text-center flex items-center flex-col justify-center">
-                <h2 className="text-[38px] leading-[40px] md:text-[64px] text-white md:leading-[80px] uppercase">
-                    Staking is coming soon. stay tuned
-                </h2>
-                <button
-                    // onClick={openWalletModal}
-                    onClick={() => {
-                        toast((t) => (
-                            <span>
-                                Coming Soon
+                {!isConnected ? (
+                    <>
+                        <h2 className="text-[38px] leading-[40px] md:text-[64px] text-white md:leading-[80px] uppercase mb-4">
+                            Connect Your Wallet to Start Staking
+                        </h2>
+                        <p className="text-white text-[16px] md:text-[18px] mb-6 max-w-[600px]">
+                            Connect your wallet to access MBLK staking features and start earning rewards
+                        </p>
+                        <ConnectWallet />
+                    </>
+                ) : (
+                    <>
+                        <h2 className="text-[38px] leading-[40px] md:text-[64px] text-white md:leading-[80px] uppercase">
+                            Staking is coming soon. stay tuned
+                        </h2>
+                        <p className="text-white text-[16px] md:text-[18px] mt-4 mb-2">
+                            Wallet Connected: {address?.slice(0, 6)}...{address?.slice(-4)}
+                        </p>
+                        <p className="text-gray-400 text-[14px] md:text-[16px]">
+                            Network: {chain?.name || 'Unknown'}
+                        </p>
+                        <button
+                            onClick={() => {
+                                toast((t) => (
+                                    <span>
+                                        Staking Coming Soon! Your wallet is ready.
+                                    </span>
+                                ), {
+                                    icon: '🎉',
+                                    style: {
+                                        background: '#5543D1',
+                                        color: 'white',
+                                    },
+                                });
+                            }}
+                            className="hover:scale-105 duration-300 ease-in-out text-start ps-6 w-[240px] md:w-[300px] lg:w-[375px] text-[18px] md:text-[24px] h-[45px] sm:h-[65px] md:h-[79px] leading-[30px] font-bold bg-gradient-orange rounded-[40px] text-white flex items-center justify-between mt-4"
+                        >
+                            <span>Start Staking</span>
+                            <span className="w-[30px] h-[30px] md:w-[61px] md:h-[61px] rounded-full bg-white me-2 flex items-center justify-center">
+                                <Image src="/images/Vault.png" alt="Vault" width={24} height={24} unoptimized />
                             </span>
-                        ), {
-                            icon: '⚠️',
-                            style: {
-                                background: '#fc6d32',
-                                color: 'white',
-                            },
-                        });
-                    }}
-                    // disabled
-                    className="hover:scale-105 duration-300 ease-in-out text-start ps-6 w-[240px] md:w-[300px] lg:w-[375px] text-[18px] md:text-[24px] h-[45px] sm:h-[65px] md:h-[79px] leading-[30px] font-bold bg-gradient-orange rounded-[40px] text-white flex items-center justify-between mt-4"
-                >
-                    <span>Connect Wallet</span>
-                    <span className="w-[30px] h-[30px] md:w-[61px] md:h-[61px] rounded-full bg-white me-2"></span>
-                </button>
+                        </button>
+                    </>
+                )}
             </div>
             {/* <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
           <StakingInfoCard
